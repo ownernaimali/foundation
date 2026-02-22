@@ -214,13 +214,12 @@
     }
         // ফর্ম সাবমিট ইভেন্ট
         const memberForm = document.getElementById('memberForm');
-
         memberForm.addEventListener('submit', function(e) {
-            e.preventDefault(); // পেজ রিলোড বন্ধ করা
+            e.preventDefault(); 
 
             // আইডি ব্যবহার করে ডেটা সংগ্রহ
             const formData = {
-                fullName: document.getElementById('fullName').value,
+                name: document.getElementById('fullName').value, // ব্যাকএন্ডের সাথে মিল রাখতে 'name' ব্যবহার করা ভালো
                 fatherName: document.getElementById('fatherName').value,
                 motherName: document.getElementById('motherName').value,
                 dob: document.getElementById('dob').value,
@@ -234,21 +233,40 @@
                 education: document.getElementById('education').value,
                 emergencyContact: document.getElementById('emergencyContact').value,
                 photoLink: document.getElementById('photoLink').value,
-                position: "member",
-                submittedAt: new Date()
             };
+
+            // সাবমিট বাটন লোডিং স্টেট
+            const submitBtn = e.target.querySelector('.submit-btn');
+            submitBtn.innerHTML = 'প্রসেসিং...';
+            submitBtn.disabled = true;
 
             fetch(API, {
                 method: "POST",
+                headers: {
+                    "Content-Type": "application/json" // এই লাইনটি অত্যন্ত জরুরি
+                },
                 body: JSON.stringify(formData)
             })
-           .then(res => res.json())
-           .then( data => {
-               alert(data.message)
-           }) 
-           .catch(err => {alert(err.message)})
-            //memberForm.reset();
+            .then(res => res.json())
+            .then(data => {
+                if(data.success) {
+                    alert(data.message);
+                     memberForm.reset();
+                } else {
+                    alert("ত্রুটি: " + data.message);
+                }
+            })
+            .catch(err => {
+                alert("সার্ভারে সংযোগ করা যাচ্ছে না!");
+                console.error(err);
+            })
+            .finally(() => {
+                submitBtn.innerHTML = 'নিবন্ধন সম্পন্ন করুন <i data-lucide="check-circle"></i>';
+                submitBtn.disabled = false;
+                lucide.createIcons(); // আইকন পুনরায় লোড
+            });
         });
+
     </script>
 </body>
 </html>
