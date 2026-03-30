@@ -1,3 +1,6 @@
+
+
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -16,9 +19,9 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Hind Siliguri', sans-serif; }
-        body { background-color: #f0f2f5; padding: 20px; color: #333; }
+        body { background-color: #f0f2f5; color: #333; }
 
-        .container { max-width: 900px; margin: 0 auto; }
+        .container { max-width: 900px; margin: 40px auto 100px; }
         
         /* Month Switcher Styles */
         .month-switcher {
@@ -74,9 +77,20 @@
             th:nth-child(2), td:nth-child(2) { display: none; }
         }
     </style>
+    <link rel="stylesheet" href="../index.css">  
 </head>
 <body>
-
+  <div class="sidebar">
+        <div style="font-size: 1.2rem; font-weight: 700;">স্বপ্নের আলো</div>
+        <div class="nav-links">
+            <a href="index.html"><i data-lucide="layout-dashboard" size="16"></i> ড্যাশবোর্ড</a>
+            <a href="collect.html" class="active"><i data-lucide="circle-dollar-sign" size="16"></i> চাঁদা সংগ্রহ</a>
+            <a href="register.html"><i data-lucide="user-plus" size="16"></i> নতুন সদস্য</a>
+            <a href="history.html"><i data-lucide="history" size="16"></i> ইতিহাস</a>
+<a href="view.html"><i data-lucide="user" size="16"></i>সদস্য</a>
+  
+        </div>
+    </div>
     <div class="container">
         <div style="text-align: center; margin-bottom: 10px;">
             <h2 style="font-size: 2rem;">চাঁদা <span style="color: var(--primary);">সংগ্রহ ও ব্যবস্থাপনা</span></h2>
@@ -118,15 +132,13 @@
             <div id="loader" class="loading-spinner">ডাটা লোড হচ্ছে...</div>
         </div>
     </div>
-
+ <script src="js/index.js"></script>
     <script>
         // গ্লোবাল ভেরিয়েবল
         let activeDate = new Date(); // বর্তমানে যে মাস দেখা হচ্ছে
         const monthsBN = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
 
-        const LOCALHOST = "http://localhost:3000/sregister";
-        const SERVER = "https://sadharon-store-server.vercel.app/sregister";
-        const API = window.location.hostname.includes("vercel") ? SERVER : LOCALHOST;
+               const API = "https://sadharon-store-server.vercel.app/sregister";
 
         // মাস পরিবর্তনের ফাংশন
         function changeMonth(offset) {

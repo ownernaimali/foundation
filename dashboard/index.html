@@ -58,12 +58,15 @@
 <body>
 
     <div class="sidebar">
-        <div style="font-size: 1.2rem; font-weight: 700;">স্বপ্নের আলো</div>
+        <div style="font-size: 1.2rem; font-weight: 700;">স্বপ্নের আলো &nbsp;&nbsp; &nbsp;&nbsp; <span onclick="logout()" style="color: orange; border: 2px solid;">&nbsp; Logout&nbsp;</span></div>
+       
         <div class="nav-links">
-            <a href="admin.html" class="active"><i data-lucide="layout-dashboard" size="16"></i> ড্যাশবোর্ড</a>
+            <a href="index.html" class="active"><i data-lucide="layout-dashboard" size="16"></i> ড্যাশবোর্ড</a>
             <a href="collect.html"><i data-lucide="circle-dollar-sign" size="16"></i> চাঁদা সংগ্রহ</a>
             <a href="register.html"><i data-lucide="user-plus" size="16"></i> নতুন সদস্য</a>
             <a href="history.html"><i data-lucide="history" size="16"></i> ইতিহাস</a>
+              <a href="view.html"><i data-lucide="user" size="16"></i>সদস্য</a>
+  
         </div>
     </div>
 
@@ -108,15 +111,18 @@
             </table>
         </div>
     </div>
-
+ <script src="js/index.js"></script>
     <script>
+    function logout () {
+        localStorage.removeItem('token');
+        window.location.href = "/dashboard/login.html"
+    }
+    if(window.lucide) {lucide.createIcons()}
         let viewDate = new Date();
         const monthsBN = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
         
-        const LOCALHOST = "http://localhost:3000/sregister";
-        const SERVER = "https://sadharon-store-server.vercel.app/sregister";
-        const API = window.location.hostname.includes("vercel") ? SERVER : LOCALHOST;
-
+                const API = "https://sadharon-store-server.vercel.app/sregister";
+        
         function changeMonth(step) {
             viewDate.setMonth(viewDate.getMonth() + step);
             initDashboard();

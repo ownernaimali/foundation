@@ -16,9 +16,9 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Hind Siliguri', sans-serif; }
-        body { background-color: #f8fafc; padding: 20px; color: #1e293b; }
+        body { background-color: #f8fafc; color: #1e293b; }
 
-        .container { max-width: 1000px; margin: 0 auto; }
+        .container { max-width: 1000px; margin: 40px auto 100px; }
         
         /* Header Section */
         .header-box { text-align: center; margin-bottom: 30px; background: var(--bg-dark); color: white; padding: 30px; border-radius: 20px; }
@@ -55,14 +55,22 @@
             th:nth-child(2), td:nth-child(2) { display: none; }
         }
     </style>
+   <link rel="stylesheet" href="../index.css">  
 </head>
 <body>
+  <div class="sidebar">
+        <div style="font-size: 1.2rem; font-weight: 700;">স্বপ্নের আলো</div>
+        <div class="nav-links">
+            <a href="index.html"><i data-lucide="layout-dashboard" size="16"></i> ড্যাশবোর্ড</a>
+            <a href="collect.html"><i data-lucide="circle-dollar-sign" size="16"></i> চাঁদা সংগ্রহ</a>
+            <a href="register.html"><i data-lucide="user-plus" size="16"></i> নতুন সদস্য</a>
+            <a href="history.html" class="active"><i data-lucide="history" size="16"></i> ইতিহাস</a>
+<a href="view.html"><i data-lucide="user" size="16"></i>সদস্য</a>
+  
+        </div>
+    </div>
 
 <div class="container">
-    <div class="header-box">
-        <h1>স্বপ্নের আলো ফাউন্ডেশন</h1>
-        <p>সকল সদস্যের সর্বমোট চাঁদা ও পেমেন্ট হিস্ট্রি</p>
-    </div>
 
     <div class="summary-grid">
         <div class="card">
@@ -100,12 +108,11 @@
         </table>
     </div>
 </div>
-
+    <script src="js/index.js"></script>
 <script>
-    const LOCALHOST = "http://localhost:3000/sregister";
-    const SERVER = "https://sadharon-store-server.vercel.app/sregister";
-    const API = window.location.hostname.includes("vercel") ? SERVER : LOCALHOST;
-
+    if(window.lucide) {lucide.createIcons()}
+    const API= "https://sadharon-store-server.vercel.app/sregister";
+    
     async function fetchHistory() {
         try {
             document.getElementById('loader').style.display = 'block';

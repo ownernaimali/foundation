@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "salf": "foundation-74c0b"
+  },
+  "targets": {
+    "foundation-74c0b": {
+      "hosting": {
+        "salf": [
+          "salf"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

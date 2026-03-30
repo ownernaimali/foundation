@@ -18,7 +18,7 @@
 
         body {
             background-color: var(--light-gray);
-            padding: 40px 20px;
+            
         }
 
         .reg-container {
@@ -103,8 +103,20 @@
             .reg-container { padding: 25px; }
         }
     </style>
+   <link rel="stylesheet" href="../index.css">  
 </head>
 <body>
+  <div class="sidebar">
+        <div style="font-size: 1.2rem; font-weight: 700;">স্বপ্নের আলো</div>
+        <div class="nav-links">
+            <a href="index.html"><i data-lucide="layout-dashboard" size="16"></i> ড্যাশবোর্ড</a>
+            <a href="collect.html"><i data-lucide="circle-dollar-sign" size="16"></i> চাঁদা সংগ্রহ</a>
+            <a href="register.html" class="active"><i data-lucide="user-plus" size="16"></i> নতুন সদস্য</a>
+            <a href="history.html"><i data-lucide="history" size="16"></i> ইতিহাস</a>
+<a href="view.html"><i data-lucide="user" size="16"></i>সদস্য</a>
+  
+        </div>
+    </div>
 
     <div class="reg-container">
         <div class="header">
@@ -199,13 +211,11 @@
             </button>
         </form>
     </div>
-
+    <script src="js/index.js"></script>
     <script>
     
-  const LOCALHOST = "http://localhost:3000/sregister";
-  const SERVER = "https://sadharon-store-server.vercel.app/sregister";
-  const API = window.location.hostname.includes("vercel") ? SERVER : LOCALHOST;
-
+    const API = "https://sadharon-store-server.vercel.app/sregister";
+  
     // আইকন লোড করা
     try {
         lucide.createIcons();
